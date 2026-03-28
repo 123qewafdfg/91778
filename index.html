@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xml:lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>PassLok 图像隐写术</title>
+<meta name="Keywords" content="隐写术, F5, passlok, URSA, 浏览器, 加密, 解密, 对称, 公钥, 签名, AES, ECDH, Diffie, Hellman, 椭圆曲线, 高级, javascript, PGP, PRISM">
+<meta name="Description" content="PassLok 图像隐写术">
+<meta name="author" content="F. Ruiz">
+<meta name="robots" content="index">
+<meta name="viewport" content="width=device-width, minimum-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="passlok-touch-icon.png">
+<link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+
+<!--Default stylesheet containing the Light color scheme-->
+<link rel="stylesheet" href="style.css">
+
+<!--License notice and SSL force-->
+<script src="lib-extra/license.js"></script>
+
+<!--jpeg image steganography by Owen Campbell-Moore and others. https://github.com/owencm/js-steg. First jsstegencoder-1.0.js-->
+<script src="lib/jsstegencoder.js"></script>
+
+<!--jsstegdecoder-1.0.js. Edits to display warning on error or skip over certain errors-->
+<script src="lib/jsstegdecoder.js"></script>
+
+<!--jssteg-1.0.js. Also some edits for error handling-->
+<script src="lib/jssteg.js"></script>
+
+<!--seedable PRNG provided by Claude AI-->
+<script src="lib/prng.js"></script>
+
+<!--lz-string compression algorithm by Pieroxy. https://github.com/pieroxy/lz-string-->
+<script src="lib-extra/lz-string.js"></script>
+
+<!--DOMPurify, used to sanitize decrypted material before putting in DOM v3.0.1. https://github.com/cure53/DOMPurify-->
+<script src="lib-extra/purify.js"></script>
+
+<!--JSZip library for creating ZIP files-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<!--ORIGINAL PassLok-stego CODE, largely based on F5 by A. Westfeld 2001-->
+<script src="lib/plstego.js"></script>
+
+<!--this only loads two regular expressions: blackListExp and wordListExp, plus their lengths-->
+<script src="lib-extra/dictionary_en.js"></script>
+
+<!--code specific to this HTML document-->
+<script src="lib/main.js"></script>
+
+</head>
+
+<body>
+
+<!-- 加载动画 - 赛博朋克电子签名 -->
+<div id="loadingScreen">
+  <div class="cyber-signature-container">
+    <svg class="signature-svg" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+      <!-- 背景网格 -->
+      <defs>
+        <linearGradient id="neonGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#00f3ff;stop-opacity:1" />
+          <stop offset="50%" style="stop-color:#b388ff;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#00f3ff;stop-opacity:1" />
+        </linearGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+          <feMerge>
+            <feMergeNode in="coloredBlur"/>
+            <feMergeNode in="coloredBlur"/>
+            <feMergeNode in="coloredBlur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+        <filter id="glowStrong">
+          <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+          <feMerge>
+            <feMergeNode in="coloredBlur"/>
+            <feMergeNode in="coloredBlur"/>
+            <feMergeNode in="coloredBlur"/>
+            <feMergeNode in="coloredBlur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+      
+      <!-- 扫描线 -->
+      <line class="scan-line" x1="0" y1="100" x2="400" y2="100" stroke="url(#neonGradient)" stroke-width="1" opacity="0.3"/>
+      
+      <!-- 粒子装饰 -->
+      <circle class="particle particle-1" cx="50" cy="50" r="2" fill="#00f3ff"/>
+      <circle class="particle particle-2" cx="350" cy="150" r="2" fill="#b388ff"/>
+      <circle class="particle particle-3" cx="200" cy="30" r="1.5" fill="#00f3ff"/>
+      <circle class="particle particle-4" cx="100" cy="170" r="1.5" fill="#b388ff"/>
+      <circle class="particle particle-5" cx="300" cy="80" r="2" fill="#00f3ff"/>
+      
+      <!-- 电子签名路径 - 科技风格 -->
+      <path class="signature-path" 
+            d="M 30 100 Q 80 60 130 90 T 230 70 Q 280 90 320 80 T 370 100" 
+            fill="none" 
+            stroke="url(#neonGradient)" 
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            filter="url(#glow)"/>
+      
+      <!-- 电子签名路径 2 -->
+      <path class="signature-path-2" 
+            d="M 50 120 Q 100 140 180 110 T 280 130 Q 330 120 360 130" 
+            fill="none" 
+            stroke="#b388ff" 
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            filter="url(#glow)"
+            opacity="0.7"/>
+      
+      <!-- 装饰点 -->
+      <circle class="signature-dot dot-1" cx="370" cy="100" r="4" fill="url(#neonGradient)" filter="url(#glowStrong)"/>
+      <circle class="signature-dot dot-2" cx="360" cy="130" r="3" fill="#b388ff" filter="url(#glow)"/>
+    </svg>
+    
+    <!-- 加载文字 -->
+    <div class="cyber-loading-text">
+      <span class="letter">S</span>
+      <span class="letter">Y</span>
+      <span class="letter">S</span>
+      <span class="letter">T</span>
+      <span class="letter">E</span>
+      <span class="letter">M</span>
+      <span class="letter">&nbsp;</span>
+      <span class="letter">B</span>
+      <span class="letter">O</span>
+      <span class="letter">O</span>
+      <span class="letter">T</span>
+    </div>
+    
+    <!-- 进度条 -->
+    <div class="cyber-progress">
+      <div class="progress-bar"></div>
+      <div class="progress-glow"></div>
+    </div>
+    
+    <!-- 科技装饰元素 -->
+    <div class="corner-decoration top-left"></div>
+    <div class="corner-decoration top-right"></div>
+    <div class="corner-decoration bottom-left"></div>
+    <div class="corner-decoration bottom-right"></div>
+  </div>
+</div>
+
+<!--Bottom navigation bar-->
+<div id="navBar">
+  <div class="navItem active" id="navEncode">嵌入</div>
+  <div class="navItem" id="navDecode">提取</div>
+</div>
+
+<!--Encode screen-->
+<div id="encodeScr">
+<div id="leftPanel">
+<h3>图像隐写术</h3>
+
+<!-- 第一行：选择方式 + 加载封面 -->
+<div class="encode-row row-1">
+  <select class="cssselect" id="encodeModeSelect" title="选择隐写方式">
+    <option value="png">LSB域隐写</option>
+    <option value="jpg">DCT域隐写</option>
+    <option value="tail">文件尾追加</option>
+  </select>
+  <label for="imageFile" title="打开对话框选择封面图像 (alt-L)" accesskey="l">
+    <span class="cssbutton">加载封面图像</span>
+  </label>
+  <input type='file' id='imageFile' accept='image/*'/>
+</div>
+
+<!-- 第二行：操作按钮 -->
+<div class="encode-row row-2">
+  <button class="cssbutton" id="startEncodeBtn" value="开始" title="开始隐写">开始</button>
+  <button class="cssbutton" id="clearBtn" value="清空" title="清空框 (alt-C)" accesskey="c">清空</button>
+  <button class="cssbutton" id="downloadBtn" value="下载" title="下载处理后的图像" disabled>下载</button>
+</div>
+
+<!-- 第三行：密码输入 -->
+<div class="encode-row row-3">
+  <div class="password-container">
+    <input type="text" class="cssbox left" id="imagePwd" title="使用密码以提高不可检测性" placeholder="可选密码"/>
+  </div>
+</div>
+  <div id="imageMsg"></div>
+  <div id="previewContainer" style="display: none;">
+    <div class="cover-image-list-item">
+      <img id="preview" src="" style="max-width: 100%;"/>
+      <span id="previewFilename" class="image-filename"></span>
+      <div id="imageDetails" class="image-details"></div>
+    </div>
+  </div>
+  <br>
+  <br>
+  <!--工具栏：仅保留图片和文件导入功能-->
+  <div id="toolBar1">
+    <div id="toolBar2">
+<label for="imgFile">
+<img class="intLink" title="插入图像" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAMAAABhEH5lAAAAbFBMVEUAAAAAAAAmJibm5uaJiYnZ2dnn5+e5ubmBgYHNzc3z8/Pr6+vW1ta2trZ/f3/y8vLQ0NDPz8/Dw8OgoKCOjo54eHgcHBwGBgb+/v7T09PIyMi+vr6srKyEhIRqampiYmJbW1tPT08qKioRERGLOctyAAAAAXRSTlMAQObYZgAAAHJJREFUGNOtzkkShCAQRNFKbLsVsZ3nWe9/R8EAYeHSv6u3qEh6qo0/TkUiKULNbCglfZGSjf0vCvWZLTmxwBBXVGG1NO2D+hoIQ6IHmrKrciJDfgxIBGbPId12E//pUjOiyHydCGtFyQG3kWTcc4ro1U7vPAUU4TAxJQAAAABJRU5ErkJggg==" />
+</label>
+<input type="file" id="imgFile" accept="image/*" multiple />
+<label for="mainFile">
+<img class="intLink" title="加载文件" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAMAAABhEH5lAAAATlBMVEUAAAAAAAD19fVcXFwbGxsTExP8/PzT09NxcXFaWlo4ODg1NTUEBAT5+fnw8PDr6+vU1NTIyMi+vr6Xl5dsbGxnZ2dXV1dISEghISEMDAw0f0rSAAAAAXRSTlMAQObYZgAAAFBJREFUGNO9yEkOgCAQBMBmUxDc9/9/VJ2EjgkHb9axcJuceqQRtMq4aAdWkDr6xtW5jJRFx2MBu23fdS7eG6Vz0U8VytrKmhMnVoDQlOfbBQLIAl4FF2fyAAAAAElFTkSuQmCC" />
+</label>
+<input type="file" id="mainFile" multiple />
+</div>
+  </div>
+  <div id="imageListBox" class="cssbox image-list-container" contenteditable="false"></div>
+  <div id="mainBox" contenteditable="true" class="cssbox" placeholder="在这里输入你想隐藏的文本内容..."></div>
+</div>
+<div id="rightPanel">
+</div>
+</div>
+
+<!--Decode screen-->
+<div id="decodeScr" style="display: none;">
+<div id="leftPanel">
+<h3>图像隐写术</h3>
+&nbsp;
+  <button class="cssbutton" id="decodeBtn" value="提取" title="提取图像中隐藏的内容并放入框中 (alt-R)" accesskey="r">提取</button>
+  &nbsp;
+  <button class="cssbutton" id="clearBtnDecode" value="清空" title="清空框 (alt-C)" accesskey="c">清空</button>
+  &nbsp;
+  <button class="cssbutton" id="downloadBtnDecode" value="下载" title="下载提取的内容" disabled>下载</button>
+  <br>
+  <br>
+
+<!-- 第一行：加载图像 -->
+<div class="encode-row row-1">
+  <label for="imageFileDecode" title="打开对话框选择要提取的图像 (alt-L)" accesskey="l">
+    <span class="cssbutton">加载图像</span>
+  </label>
+  <input type='file' id='imageFileDecode' style="display: none;" accept='image/*'/>
+</div>
+
+<!-- 第二行：密码输入 -->
+<div class="encode-row row-3">
+  <div class="password-container">
+    <input type="text" class="cssbox left" id="imagePwdDecode" title="使用密码以提高不可检测性" placeholder="可选密码"/>
+  </div>
+</div>
+  <div id="imageMsgDecode"></div>
+  <div id="previewContainerDecode" style="display: none;">
+    <div class="cover-image-list-item">
+      <img id="previewDecode" src="" style="max-width: 100%;"/>
+      <span id="previewFilenameDecode" class="image-filename"></span>
+      <div id="imageDetailsDecode" class="image-details"></div>
+    </div>
+  </div>
+  <br>
+  <br>
+  <div id="imageListBoxDecode" class="cssbox image-list-container" contenteditable="false"></div>
+  <div id="mainBoxDecode" contenteditable="true" class="cssbox" placeholder="提取的内容将显示在这里。"></div>
+</div>
+<div id="rightPanel">
+</div>
+</div>
+
+<!-- 下载弹窗 -->
+<div id="downloadModal" style="display: none;">
+  <div id="downloadModalContent">
+    <div id="downloadModalHeader">
+      <span id="downloadModalClose">&times;</span>
+      <h3>下载内容</h3>
+    </div>
+    <div id="downloadModalBody">
+      <div id="fileListSection" style="display: none;">
+        <p>提取到的文件：</p>
+        <div id="extractedFileList"></div>
+        <br>
+      </div>
+      <p>请选择下载方式：</p>
+      <div id="downloadOptions">
+        <button class="cssbutton" id="downloadAllFilesBtn" style="display: none;">下载所有文件</button>
+        <button class="cssbutton" id="downloadTextBtn">复制文本</button>
+        <button class="cssbutton" id="packageDownloadBtn">打包下载</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--Body script: window reformatting, button event listeners-->
+<script src="lib/bodyscript.js"></script>
+
+<script>
+// Register service worker for offline support
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('./sw.js')
+      .then(function(registration) {
+        console.log('ServiceWorker registered:', registration.scope);
+      })
+      .catch(function(error) {
+        console.log('ServiceWorker registration failed:', error);
+      });
+  });
+} else {
+  console.log('ServiceWorker not supported');
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1419 @@
+html {
+	-webkit-text-size-adjust: 100%;
+	-webkit-tap-highlight-color: transparent;
+	overflow-x: hidden;
+	width: 100%;
+	position: relative;
+}
+
+/* 赛博朋克电子签名加载动画 */
+#loadingScreen {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: linear-gradient(135deg, #0a0a0f 0%, #0f1419 50%, #0a0a0f 100%);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	z-index: 9999;
+	transition: opacity 0.3s ease, visibility 0.3s ease;
+	overflow: hidden;
+}
+
+#loadingScreen::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background-image: 
+		linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+	background-size: 50px 50px;
+	pointer-events: none;
+}
+
+#loadingScreen.hidden {
+	opacity: 0;
+	visibility: hidden;
+}
+
+.cyber-signature-container {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+}
+
+.signature-svg {
+	width: 400px;
+	height: 200px;
+	margin-bottom: 30px;
+}
+
+/* 扫描线动画 */
+.scan-line {
+	animation: scanMove 2s ease-in-out infinite;
+}
+
+@keyframes scanMove {
+	0%, 100% {
+		transform: translateY(-30px);
+		opacity: 0.2;
+	}
+	50% {
+		transform: translateY(30px);
+		opacity: 0.5;
+	}
+}
+
+/* 粒子动画 */
+.particle {
+	animation: particleFloat 3s ease-in-out infinite;
+}
+
+.particle-1 { animation-delay: 0s; }
+.particle-2 { animation-delay: 0.6s; }
+.particle-3 { animation-delay: 1.2s; }
+.particle-4 { animation-delay: 1.8s; }
+.particle-5 { animation-delay: 2.4s; }
+
+@keyframes particleFloat {
+	0%, 100% {
+		opacity: 0.3;
+		transform: scale(1);
+	}
+	50% {
+		opacity: 1;
+		transform: scale(1.5);
+	}
+}
+
+/* 签名路径绘制动画 */
+.signature-path {
+	stroke-dasharray: 800;
+	stroke-dashoffset: 800;
+	animation: drawSignature 2s ease-in-out infinite;
+}
+
+@keyframes drawSignature {
+	0% {
+		stroke-dashoffset: 800;
+		opacity: 0;
+	}
+	20% {
+		opacity: 1;
+	}
+	50%, 80% {
+		stroke-dashoffset: 0;
+		opacity: 1;
+	}
+	100% {
+		stroke-dashoffset: -800;
+		opacity: 0;
+	}
+}
+
+.signature-path-2 {
+	stroke-dasharray: 600;
+	stroke-dashoffset: 600;
+	animation: drawSignature2 2s ease-in-out infinite 0.3s;
+}
+
+@keyframes drawSignature2 {
+	0% {
+		stroke-dashoffset: 600;
+		opacity: 0;
+	}
+	20% {
+		opacity: 0.7;
+	}
+	50%, 80% {
+		stroke-dashoffset: 0;
+		opacity: 0.7;
+	}
+	100% {
+		stroke-dashoffset: -600;
+		opacity: 0;
+	}
+}
+
+/* 签名点脉冲动画 */
+.signature-dot {
+	animation: dotPulse 2s ease-in-out infinite;
+}
+
+.dot-1 { animation-delay: 1s; }
+.dot-2 { animation-delay: 1.3s; }
+
+@keyframes dotPulse {
+	0%, 100% {
+		opacity: 0;
+		transform: scale(0.5);
+	}
+	50%, 80% {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+/* 赛博文字动画 */
+.cyber-loading-text {
+	margin-bottom: 30px;
+	display: flex;
+	gap: 3px;
+}
+
+.cyber-loading-text .letter {
+	font-family: 'Courier New', monospace;
+	font-size: 24px;
+	font-weight: bold;
+	background: linear-gradient(135deg, #00f3ff 0%, #b388ff 50%, #00f3ff 100%);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+	text-shadow: 0 0 20px rgba(0, 243, 255, 0.5);
+	animation: letterFlicker 0.5s ease-in-out infinite;
+}
+
+.cyber-loading-text .letter:nth-child(1) { animation-delay: 0s; }
+.cyber-loading-text .letter:nth-child(2) { animation-delay: 0.05s; }
+.cyber-loading-text .letter:nth-child(3) { animation-delay: 0.1s; }
+.cyber-loading-text .letter:nth-child(4) { animation-delay: 0.15s; }
+.cyber-loading-text .letter:nth-child(5) { animation-delay: 0.2s; }
+.cyber-loading-text .letter:nth-child(6) { animation-delay: 0.25s; }
+.cyber-loading-text .letter:nth-child(8) { animation-delay: 0.3s; }
+.cyber-loading-text .letter:nth-child(9) { animation-delay: 0.35s; }
+.cyber-loading-text .letter:nth-child(10) { animation-delay: 0.4s; }
+.cyber-loading-text .letter:nth-child(11) { animation-delay: 0.45s; }
+.cyber-loading-text .letter:nth-child(12) { animation-delay: 0.5s; }
+
+@keyframes letterFlicker {
+	0%, 100% {
+		opacity: 1;
+		filter: brightness(1);
+	}
+	50% {
+		opacity: 0.8;
+		filter: brightness(1.2);
+	}
+}
+
+/* 进度条 */
+.cyber-progress {
+	position: relative;
+	width: 300px;
+	height: 4px;
+	background: rgba(0, 243, 255, 0.1);
+	border-radius: 2px;
+	overflow: hidden;
+}
+
+.progress-bar {
+	position: absolute;
+	top: 0;
+	left: 0;
+	height: 100%;
+	background: linear-gradient(90deg, #00f3ff, #b388ff, #00f3ff);
+	background-size: 200% 100%;
+	animation: progressMove 2s ease-in-out infinite;
+	border-radius: 2px;
+}
+
+@keyframes progressMove {
+	0% {
+		width: 0;
+		background-position: 0% 50%;
+	}
+	50% {
+		width: 100%;
+		background-position: 100% 50%;
+	}
+	100% {
+		width: 0;
+		background-position: 0% 50%;
+	}
+}
+
+.progress-glow {
+	position: absolute;
+	top: 50%;
+	left: 0;
+	width: 100%;
+	height: 20px;
+	transform: translateY(-50%);
+	background: linear-gradient(90deg, transparent, rgba(0, 243, 255, 0.3), transparent);
+	animation: glowSweep 2s ease-in-out infinite;
+}
+
+@keyframes glowSweep {
+	0% {
+		transform: translateX(-100%) translateY(-50%);
+		opacity: 0;
+	}
+	50% {
+		opacity: 1;
+	}
+	100% {
+		transform: translateX(100%) translateY(-50%);
+		opacity: 0;
+	}
+}
+
+/* 角落装饰 */
+.corner-decoration {
+	position: absolute;
+	width: 40px;
+	height: 40px;
+	border: 2px solid transparent;
+}
+
+.corner-decoration.top-left {
+	top: -10px;
+	left: -10px;
+	border-top-color: #00f3ff;
+	border-left-color: #00f3ff;
+	animation: cornerPulse 2s ease-in-out infinite;
+}
+
+.corner-decoration.top-right {
+	top: -10px;
+	right: -10px;
+	border-top-color: #b388ff;
+	border-right-color: #b388ff;
+	animation: cornerPulse 2s ease-in-out infinite 0.5s;
+}
+
+.corner-decoration.bottom-left {
+	bottom: -10px;
+	left: -10px;
+	border-bottom-color: #b388ff;
+	border-left-color: #b388ff;
+	animation: cornerPulse 2s ease-in-out infinite 1s;
+}
+
+.corner-decoration.bottom-right {
+	bottom: -10px;
+	right: -10px;
+	border-bottom-color: #00f3ff;
+	border-right-color: #00f3ff;
+	animation: cornerPulse 2s ease-in-out infinite 1.5s;
+}
+
+@keyframes cornerPulse {
+	0%, 100% {
+		opacity: 0.5;
+	}
+	50% {
+		opacity: 1;
+		box-shadow: 0 0 20px currentColor;
+	}
+}
+
+/* 响应式适配 */
+@media (max-width: 768px) {
+	html, body {
+		overflow-x: hidden !important;
+		width: 100% !important;
+		position: relative !important;
+		touch-action: pan-y;
+	}
+	
+	.signature-svg {
+		width: 300px;
+		height: 150px;
+	}
+	
+	.cyber-loading-text .letter {
+		font-size: 18px;
+	}
+	
+	.cyber-progress {
+		width: 250px;
+	}
+}
+
+/* 去除所有元素的移动端点击高亮 */
+* {
+	-webkit-tap-highlight-color: transparent;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+}
+
+/* 让输入框和文本编辑区域可选择 */
+input,
+[contenteditable="true"] {
+	-webkit-user-select: text;
+	-moz-user-select: text;
+	-ms-user-select: text;
+	user-select: text;
+}
+
+body {
+	font-family: Sans-Serif;
+	margin-left: 1%;
+	margin-right: 1%;
+	overflow-y: auto;
+	overflow-x: hidden;
+	background-color: #0f1419;
+	color: #e4e6eb;
+}
+
+/* 页面标题样式 */
+#leftPanel h3 {
+	text-align: center;
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin: 20px 0 30px 0;
+	background: linear-gradient(135deg, #4CAF50 0%, #81C784 50%, #4CAF50 100%);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+	text-shadow: 0 0 40px rgba(76, 175, 80, 0.3);
+	letter-spacing: 3px;
+	position: relative;
+}
+
+#leftPanel h3::after {
+	content: '';
+	position: absolute;
+	bottom: -15px;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 120px;
+	height: 3px;
+	background: linear-gradient(90deg, transparent, #4CAF50, transparent);
+	border-radius: 2px;
+}
+
+/* 移动端标题适配 */
+@media (max-width: 768px) {
+	#leftPanel h3 {
+		font-size: 1.8rem;
+		letter-spacing: 2px;
+		margin: 15px 0 25px 0;
+	}
+}
+.cssbutton {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	border-radius: 12px;
+	font-family: Arial;
+	font-size: 15px;
+	font-weight: 500;
+	padding: 12px 20px;
+	text-decoration: none;
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	margin-right: 8px;
+	margin-bottom: 8px;
+	color: #e4e6eb;
+	background: linear-gradient(135deg, #1e2732 0%, #1a1f26 100%);
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+	transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+	cursor: pointer;
+}
+.cssbutton::before {
+	content: '';
+	display: inline-block;
+	width: 16px;
+	height: 16px;
+	background-size: contain;
+	background-repeat: no-repeat;
+	background-position: center;
+	opacity: 0.85;
+}
+.cssbutton:hover {
+	text-decoration: none;
+	background: linear-gradient(135deg, #25303d 0%, #1f2630 100%);
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 0 20px rgba(100, 150, 255, 0.15);
+	transform: translateY(-2px);
+}
+.cssbutton:active {
+	background: linear-gradient(135deg, #192028 0%, #161b20 100%);
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3), 0 1px 0 rgba(0, 0, 0, 0.2) inset;
+	transform: translateY(0);
+}
+.cssbutton:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+	background: linear-gradient(135deg, #1a1f26 0%, #171c21 100%);
+	box-shadow: none;
+	transform: none;
+}
+.cssbox {
+	-webkit-border-radius: 15px;
+	-moz-border-radius: 15px;
+	border-radius: 15px;
+	font-size: medium;
+	padding: 15px;
+	text-decoration: none;
+	width: 100%;
+	-webkit-appearance: none;
+	box-sizing: border-box;
+	-webkit-box-sizing: border-box;
+	-moz-box-sizing: border-box;
+	-webkit-box-shadow: none;
+	-moz-box-shadow: none;
+	box-shadow: none;
+	color: #e4e6eb;
+	background: #1a1f26;
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	overflow: auto;
+}
+.field-icon {
+  position: absolute;
+  right: 12px;
+  height: 20px;
+  width: 20px;
+  z-index: 2;
+  cursor: pointer;
+  filter: brightness(0) invert(0.7);
+  transition: filter 0.2s ease;
+}
+
+.field-icon:hover {
+  filter: brightness(0) invert(1);
+}
+.helpitem {
+	font-size: medium;
+	cursor: pointer;
+	padding: 1px;
+}
+.helpitem:hover {
+	background-color: #eeeeee;
+}
+.helptext {
+	font-size: medium;
+	display: none;
+}
+.blink {
+	-webkit-animation: blink .75s linear infinite;
+	-moz-animation: blink .75s linear infinite;
+	-ms-animation: blink .75s linear infinite;
+	-o-animation: blink .75s linear infinite;
+	animation: blink .75s linear infinite;
+	color: cyan;
+}
+ @-webkit-keyframes blink {
+ 0% {
+opacity: 1;
+}
+ 50% {
+opacity: 1;
+}
+ 50.01% {
+opacity: 0;
+}
+ 100% {
+opacity: 0;
+}
+}
+ @-moz-keyframes blink {
+ 0% {
+opacity: 1;
+}
+ 50% {
+opacity: 1;
+}
+ 50.01% {
+opacity: 0;
+}
+ 100% {
+opacity: 0;
+}
+}
+ @-ms-keyframes blink {
+ 0% {
+opacity: 1;
+}
+ 50% {
+opacity: 1;
+}
+ 50.01% {
+opacity: 0;
+}
+ 100% {
+opacity: 0;
+}
+}
+ @-o-keyframes blink {
+ 0% {
+opacity: 1;
+}
+ 50% {
+opacity: 1;
+}
+ 50.01% {
+opacity: 0;
+}
+ 100% {
+opacity: 0;
+}
+}
+ @keyframes blink {
+ 0% {
+opacity: 1;
+}
+ 50% {
+opacity: 1;
+}
+ 50.01% {
+opacity: 0;
+}
+ 100% {
+opacity: 0;
+}
+}
+#toolBar1 {
+	padding-top: 10px;
+	padding-bottom: 10px;
+	padding-left: 10px;
+	padding-right: 10px;
+	border-top-left-radius: 15px;
+	border-top-right-radius: 15px;
+	background: linear-gradient(to bottom, #1e2732, #1a1f26);
+	overflow: hidden;
+	min-height: 70px;
+	box-sizing: border-box;
+	border: 2px solid rgba(76, 175, 80, 0.3);
+	border-bottom: none;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+#toolBar1 select {
+	font-size: 10px;
+	width: 80px;
+	padding: 4px;
+	border-radius: 8px;
+}
+.intLink {
+	width: 48px;
+	height: 48px;
+	cursor: pointer;
+	margin: 5px;
+	filter: brightness(0) invert(0.85);
+	transition: filter 0.2s ease;
+}
+
+.intLink:hover {
+	filter: brightness(0) invert(1);
+}
+#mainBox {
+	width: 100%;
+	padding: 12px;
+	border-radius: 15px;
+	margin-top: 0;
+	clear: both;
+	border: 2px solid rgba(76, 175, 80, 0.4);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+#mainBoxDecode {
+	width: 100%;
+	padding: 12px;
+	clear: both;
+	border: 2px solid rgba(76, 175, 80, 0.4);
+	border-radius: 15px;
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+[contenteditable=true]:empty:before{
+  content: attr(placeholder);
+  display: block; /* For Firefox */
+  color: #6e7681;
+}
+
+#mainScr {
+	display: block;
+}
+#leftPanel {
+	width: 45%;
+	height: 100%;
+	float: left;
+}
+#imageFile {
+	display: none;
+}
+#imagePwd {
+	width: 100%;
+	padding: 5px;
+}
+#imgFile {
+	display: none;
+}
+#mainFile {
+	display: none;
+}
+#rightPanel {
+	width: 50%;
+	height: 100%;
+	float: right;
+}
+#imageMsg {
+	min-height: 30px;
+}
+
+/* Responsive design for mobile devices */
+@media (max-width: 768px) {
+	/* Stack panels vertically */
+	#leftPanel, #rightPanel {
+		width: 100%;
+		float: none;
+		height: auto;
+		min-height: 400px;
+	}
+	
+	/* 新布局的移动端适配 */
+	.encode-row {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 8px;
+		margin-bottom: 16px;
+	}
+	
+	.row-1 {
+		flex-direction: row;
+		flex-wrap: wrap;
+	}
+	
+	.row-1 .cssselect,
+	.row-1 label .cssbutton {
+		flex: 1;
+		min-width: 140px;
+	}
+	
+	.row-2 {
+		flex-direction: row;
+		flex-wrap: wrap;
+	}
+	
+	.row-2 .cssbutton {
+		flex: 1;
+		min-width: 100px;
+	}
+	
+	/* Adjust button size for touch */
+	.cssbutton {
+		font-size: 15px;
+		padding: 12px 16px;
+		margin: 0;
+	}
+	
+	.cssselect {
+		font-size: 15px;
+		padding: 12px 40px 12px 16px;
+		margin: 0;
+	}
+	
+	/* Adjust toolbar for mobile */
+	#toolBar1 {
+		overflow-x: auto;
+		white-space: nowrap;
+		padding-bottom: 5px;
+	}
+	
+	#toolBar1 select {
+		font-size: 12px;
+		width: 70px;
+		padding: 3px;
+	}
+	
+	/* Adjust input fields */
+	.cssbox {
+		padding: 12px;
+		font-size: 16px;
+	}
+	
+	/* Adjust navigation bar */
+	.navItem {
+		padding: 12px;
+		font-size: 16px;
+	}
+	
+	/* Adjust main content margin */
+	#encodeScr, #decodeScr {
+		margin-bottom: 60px;
+	}
+	
+	/* Make sure images fit on screen */
+	#preview, #previewDecode {
+		max-width: 100%;
+		height: auto;
+	}
+	
+	/* 移除旧的 table 布局样式 */
+	
+	/* Adjust password input */
+	#imagePwd, #imagePwdDecode {
+		font-size: 16px;
+		padding: 12px 40px 12px 12px;
+	}
+	
+	/* Adjust checkbox labels */
+	input[type="checkbox"] {
+		transform: scale(1.2);
+		margin-right: 8px;
+	}
+	
+	/* Hide some elements on mobile if needed */
+	#toolBar2 {
+		overflow-x: auto;
+		white-space: nowrap;
+		padding-bottom: 5px;
+	}
+}
+
+#helpScr {
+	max-width: 1200px;
+	margin-left: auto;
+	margin-right: auto;
+	display: none;
+}
+#helpHeading {
+	color: green;
+	font-size: x-large;
+}
+#help2mainBtnTop {
+	float: left;
+}
+#canary {
+	float: left;
+}
+#help2mainBtnBottom {
+	float: left;
+}
+
+/* Bottom navigation bar */
+#navBar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(to top, #1e2732, #1a1f26);
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 0;
+  box-shadow: 0 -2px 15px rgba(0, 0, 0, 0.4);
+  z-index: 1000;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.navItem {
+  flex: 1;
+  text-align: center;
+  padding: 15px;
+  cursor: pointer;
+  font-size: 18px;
+  color: #8b949e;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.navItem:hover {
+  color: #e4e6eb;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.navItem.active {
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.2), rgba(76, 175, 80, 0.1));
+  color: #4CAF50;
+}
+
+/* Adjust main content to account for bottom nav */
+#encodeScr, #decodeScr {
+  margin-bottom: 70px;
+}
+
+/* Make sure the panels fit properly */
+#leftPanel, #rightPanel {
+  height: auto;
+  min-height: calc(100vh - 150px);
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+/* 图片列表视图样式 */
+.image-list-item {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid rgba(76, 175, 80, 0.25);
+  border-radius: 10px;
+  background-color: rgba(76, 175, 80, 0.08);
+  transition: all 0.2s ease;
+}
+
+.image-list-item:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  transform: translateY(-1px);
+  background-color: rgba(76, 175, 80, 0.12);
+}
+
+.image-list-item img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-right: 12px;
+  border: 1px solid rgba(76, 175, 80, 0.3);
+}
+
+.image-filename {
+  font-size: 14px;
+  color: #e4e6eb;
+  word-break: break-all;
+}
+
+/* 封面图片卡片样式 */
+.cover-image-list-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 8px 10px;
+  margin: 6px 0;
+  border: 1px solid rgba(76, 175, 80, 0.35);
+  border-radius: 8px;
+  background: #1a1f26;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  transition: all 0.2s ease;
+}
+
+.cover-image-list-item:hover {
+  box-shadow: 0 3px 10px rgba(76, 175, 80, 0.15);
+}
+
+.cover-image-list-item img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  border-radius: 4px;
+  margin-right: 10px;
+  background-color: #f0f0f0;
+  padding: 2px;
+  flex-shrink: 0;
+}
+
+.cover-image-list-item .image-filename {
+  font-size: 13px;
+  font-weight: 500;
+  color: #e4e6eb;
+  margin-bottom: 6px;
+  word-break: break-all;
+}
+
+.cover-image-list-item .image-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.cover-image-list-item .detail-tag {
+  font-size: 10px;
+  padding: 2px 6px;
+  background-color: rgba(76, 175, 80, 0.15);
+  color: #81c784;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+
+
+/* 文件列表项样式 */
+.file-list-item {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid rgba(33, 150, 243, 0.25);
+  border-radius: 10px;
+  background-color: rgba(33, 150, 243, 0.08);
+  transition: all 0.2s ease;
+}
+
+.file-list-item:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  transform: translateY(-1px);
+}
+
+.file-list-item a {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: #e4e6eb;
+  width: 100%;
+}
+
+.file-list-item a:hover {
+	color: #81c784;
+}
+
+/* 彩虹渐变动画 */
+@keyframes rainbowText {
+	0% {
+		background-position: 0% 50%;
+	}
+	50% {
+		background-position: 100% 50%;
+	}
+	100% {
+		background-position: 0% 50%;
+	}
+}
+
+/* 链接彩色明色调样式 - 彩虹动态效果 */
+#mainBox a,
+#mainBoxDecode a {
+	color: #FF6B6B;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	text-decoration-thickness: 2px;
+	font-weight: 600;
+	background: linear-gradient(
+		90deg,
+		#FF6B6B 0%,
+		#FFD93D 14%,
+		#6BCB77 28%,
+		#4ECDC4 42%,
+		#45B7D1 57%,
+		#96CEB4 71%,
+		#FFEAA7 85%,
+		#FF6B6B 100%
+	);
+	background-size: 300% 300%;
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+	animation: rainbowText 3s ease-in-out infinite;
+	text-shadow: 0 0 15px rgba(255, 107, 107, 0.4);
+	transition: all 0.3s ease;
+	display: inline;
+	word-wrap: break-word;
+	word-break: break-all;
+	overflow-wrap: break-word;
+	max-width: 100%;
+	contenteditable: false;
+	user-select: all;
+	-webkit-user-select: all;
+}
+
+/* 链接作为整体选中时的样式 */
+#mainBox a::selection,
+#mainBoxDecode a::selection {
+	background: rgba(255, 107, 107, 0.3);
+}
+
+/* 确保链接容器不可编辑 */
+#mainBox a,
+#mainBoxDecode a {
+	contenteditable: false;
+	pointer-events: auto;
+}
+
+#mainBox a:hover,
+#mainBoxDecode a:hover {
+	opacity: 0.8;
+	text-shadow: 0 0 20px rgba(255, 107, 107, 0.6);
+	filter: brightness(1.2);
+}
+
+#mainBox a:active,
+#mainBoxDecode a:active {
+	opacity: 1;
+}
+
+/* 确保提取页面的链接可以点击跳转 */
+#mainBoxDecode a {
+	pointer-events: auto;
+	cursor: pointer;
+}
+
+.file-icon {
+  font-size: 24px;
+  margin-right: 10px;
+}
+
+/* 图片列表容器样式 */
+.image-list-container {
+  border-radius: 0;
+  border-top: 2px solid rgba(76, 175, 80, 0.4);
+  border-bottom: 2px solid rgba(76, 175, 80, 0.4);
+  border-left: 2px solid rgba(76, 175, 80, 0.4);
+  border-right: 2px solid rgba(76, 175, 80, 0.4);
+  margin-top: 0;
+  margin-bottom: 0;
+  min-height: 50px;
+  padding: 12px;
+  background: #1a1f26;
+  box-sizing: border-box;
+}
+
+.image-list-container:empty {
+  display: none;
+}
+
+/* 提取页面的图片列表容器样式 */
+#imageListBoxDecode {
+  border-radius: 15px;
+  border: 2px solid rgba(76, 175, 80, 0.4);
+  margin-bottom: 0;
+  min-height: 50px;
+  padding: 12px;
+  background: #1a1f26;
+  box-sizing: border-box;
+}
+
+#imageListBoxDecode:empty {
+  display: none;
+}
+
+/* 当有图片列表时，提取页面主文本框的样式 */
+#imageListBoxDecode + #mainBoxDecode {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  border-top: none;
+  margin-top: 0;
+}
+
+/* 当有图片列表容器时，调整上方工具栏的圆角 */
+#toolBar1:has(+ .image-list-container) {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+/* 当有图片列表容器时，调整下方文本框的圆角和边框 */
+.image-list-container + #mainBox {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  border-top: none;
+}
+
+/* 当没有图片列表容器时，调整下方文本框的圆角 */
+#toolBar1 + #mainBox {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  border-top: none;
+}
+
+/* 按钮图标样式 - 使用内联 SVG 线性图标 */
+#encodePNGBtn::before {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23e4e6eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>');
+}
+#encodeJPGBtn::before {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23e4e6eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>');
+}
+#appendBtn::before {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23e4e6eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>');
+}
+#clearBtn::before,
+#clearBtnDecode::before {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23e4e6eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>');
+}
+#downloadBtn::before,
+#downloadBtnDecode::before {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23e4e6eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>');
+}
+#decodeBtn::before {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23e4e6eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>');
+}
+label[for="imageFile"] .cssbutton::before,
+label[for="imageFileDecode"] .cssbutton::before {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23e4e6eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>');
+}
+#downloadAllFilesBtn::before {
+  content: '';
+  display: inline-block !important;
+  width: 16px !important;
+  height: 16px !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  opacity: 0.85 !important;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23e4e6eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1l1-2H9l1 2H5a2 2 0 0 0-2 2z"></path><line x1="12" y1="13" x2="12" y2="17"></line><line x1="14" y1="15" x2="10" y2="15"></line></svg>') !important;
+}
+#downloadTextBtn::before {
+  content: '';
+  display: inline-block !important;
+  width: 16px !important;
+  height: 16px !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  opacity: 0.85 !important;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23e4e6eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>') !important;
+}
+#packageDownloadBtn::before {
+  content: '';
+  display: inline-block !important;
+  width: 16px !important;
+  height: 16px !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  opacity: 0.85 !important;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23e4e6eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></polyline><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>') !important;
+}
+
+/* 下载按钮特殊样式 */
+#downloadBtn:not(:disabled),
+#downloadBtnDecode:not(:disabled) {
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.3), rgba(76, 175, 80, 0.2));
+  border: 1px solid rgba(76, 175, 80, 0.4);
+  color: #81c784;
+}
+
+#downloadBtn:not(:disabled):hover,
+#downloadBtnDecode:not(:disabled):hover {
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.4), rgba(76, 175, 80, 0.3));
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 0 20px rgba(76, 175, 80, 0.2);
+}
+
+#packageDownloadBtn {
+  background: linear-gradient(135deg, rgba(255, 152, 0, 0.3), rgba(255, 152, 0, 0.2));
+  border: 1px solid rgba(255, 152, 0, 0.4);
+  color: #ffffff !important;
+}
+
+#packageDownloadBtn:hover {
+  background: linear-gradient(135deg, rgba(255, 152, 0, 0.4), rgba(255, 152, 0, 0.3));
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 0 20px rgba(255, 152, 0, 0.2);
+}
+
+/* 选择组件样式 */
+.cssselect {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 12px;
+  font-family: Arial;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 12px 40px 12px 20px;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-right: 8px;
+  margin-bottom: 8px;
+  color: #e4e6eb;
+  background: linear-gradient(135deg, #1e2732 0%, #1a1f26 100%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="%23e4e6eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>');
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+.cssselect:hover {
+  background: linear-gradient(135deg, #25303d 0%, #1f2630 100%);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 0 20px rgba(100, 150, 255, 0.15);
+}
+
+.cssselect:focus {
+  outline: none;
+  border-color: rgba(100, 150, 255, 0.3);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 0 20px rgba(100, 150, 255, 0.2);
+}
+
+.cssselect option {
+  background-color: #1a1f26;
+  color: #e4e6eb;
+  padding: 10px;
+}
+
+/* 开始按钮图标 */
+#startEncodeBtn::before {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23e4e6eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>');
+}
+
+/* 新的布局容器样式 */
+.encode-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.row-1 {
+  justify-content: flex-start;
+}
+
+.row-2 {
+  justify-content: flex-start;
+}
+
+.row-3 {
+  justify-content: flex-start;
+}
+
+.password-container {
+  position: relative;
+  flex: 1;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.password-container .cssbox.left {
+  flex: 1;
+}
+
+/* 加载封面按钮的图标 */
+label[for="imageFile"] .cssbutton::before {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23e4e6eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>');
+}
+
+/* 下载弹窗样式 */
+#downloadModal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  align-items: center;
+  justify-content: center;
+}
+
+#downloadModalContent {
+  background: linear-gradient(135deg, #1e2732 0%, #1a1f26 100%);
+  padding: 0;
+  border-radius: 10px;
+  width: 80%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#downloadModalHeader {
+  background: linear-gradient(to bottom, #25303d, #1e2732);
+  padding: 15px 20px;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  position: relative;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+#downloadModalHeader h3 {
+  margin: 0;
+  color: #e4e6eb;
+  font-size: 20px;
+}
+
+#downloadModalClose {
+  color: #8b949e;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  cursor: pointer;
+  line-height: 1;
+  transition: color 0.2s ease;
+}
+
+#downloadModalClose:hover,
+#downloadModalClose:focus {
+  color: #e4e6eb;
+  text-decoration: none;
+}
+
+#downloadModalBody {
+  padding: 25px 20px;
+  text-align: center;
+}
+
+#downloadModalBody p {
+  margin-bottom: 20px;
+  font-size: 16px;
+  color: #e4e6eb;
+}
+
+#downloadModalBody .cssbutton {
+  margin: 0 10px;
+  padding: 15px 25px;
+}
+
+#directDownloadBtn {
+  background-color: #2196F3;
+  color: white;
+}
+
+#directDownloadBtn:hover {
+  background-color: #1976D2;
+}
+
+#packageDownloadBtn {
+  background-color: #FF9800;
+  color: white;
+}
+
+#packageDownloadBtn:hover {
+  background-color: #F57C00;
+}
+
+#downloadOptions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+}
+
+#downloadOptions .cssbutton {
+  margin: 0 !important;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* 手机端适配 */
+@media (max-width: 768px) {
+  #downloadModal {
+    padding: 15px;
+    box-sizing: border-box;
+  }
+  
+  #downloadModalContent {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    max-height: 80vh;
+    box-sizing: border-box;
+  }
+  
+  #downloadModalBody {
+    padding: 20px 15px;
+    box-sizing: border-box;
+  }
+  
+  #downloadOptions {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  #downloadOptions .cssbutton {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+  }
+}
